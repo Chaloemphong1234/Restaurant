@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ภาพรวม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+  </head>
+  <body data-page="overview">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>
+            <h1>Restaurant Reviews</h1>
+            <p>แดชบอร์ดสรุปข้อมูลรีวิวร้านอาหาร</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="index.html" data-nav="overview"
+            ><span class="dot"></span>ภาพรวม</a
+          >
+          <a href="analysis.html" data-nav="analysis"
+            ><span class="dot"></span>วิธีการวิเคราะห์</a
+          >
+          <a href="charts.html" data-nav="charts"
+            ><span class="dot"></span>กราฟ & รีวิว</a
+          >
+          <a href="authors.html" data-nav="authors"
+            ><span class="dot"></span>ผู้จัดทำ</a
+          >
+        </nav>
+
+        <div class="sb-bottom">
+          <div class="userbox">
+            <div class="row">
+              <div>
+                <div style="font-weight: 900">สถานะ</div>
+                <small>เข้าสู่ระบบแล้ว</small>
+              </div>
+              <span class="badge">ONLINE</span>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 10px">
+              <button id="btnLogout" class="btn ghost" style="flex: 1">
+                ออกจากระบบ
+              </button>
+            </div>
+          </div>
+          <div class="footer">© 2026 Restaurant Dashboard</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="globalStatus" class="status" style="display: none"></div>
+        <div class="topbar">
+          <div class="page-title">
+            <h2>ภาพรวม</h2>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          ></div>
+        </div>
+
+        <div class="grid kpis">
+          <div class="card kpi">
+            <div class="label">จำนวนร้านทั้งหมด</div>
+            <div class="value" id="kpi_stores">-</div>
+            <div class="hint">นับจากชื่อร้านไม่ซ้ำ</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">จำนวนจังหวัด</div>
+            <div class="value" id="kpi_cities">-</div>
+            <div class="hint">จากคอลัมน์ City</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">จำนวนแถวข้อมูล</div>
+            <div class="value" id="kpi_rows">-</div>
+            <div class="hint">จำนวนรายการทั้งหมดในไฟล์</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">คะแนนเฉลี่ยรวม</div>
+            <div class="value" id="kpi_avg">-</div>
+            <div class="hint">ค่าเฉลี่ยของคะแนนรีวิวต่อร้าน</div>
+          </div>
+        </div>
+
+        <div class="grid row2" style="margin-top: 14px">
+          <section class="card section">
+            <h3>สรุปข้อมูลสำคัญ</h3>
+            <div id="data_note"></div>
+          </section>
+          <section class="card section">
+            <h3>ประเภทของร้านที่พบมากสุด</h3>
+            <div class="notice">
+              <div style="font-size: 28px; font-weight: 900" id="kpi_food">
+                -
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- libs (CDN) -->
+    <script src="assets/js/auth.js"></script>
+    <script>
+      Auth.requireAuth();
+    </script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      UI.setActiveNav();
+      UI.wireLogout();
+      window.addEventListener("DOMContentLoaded", () => {
+        // start will auto-load CSV; if it fails it shows a file picker UI.
+        RestoApp.start();
+      });
+    </script>
+  </body>
+</html>

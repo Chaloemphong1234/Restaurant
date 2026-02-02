@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>วิธีการวิเคราะห์ข้อมูล</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+  </head>
+  <body data-page="analysis">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo"></div>
+          <div>
+            <h1>Restaurant Reviews</h1>
+            <p>แดชบอร์ดสรุปข้อมูลรีวิวร้านอาหาร</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="index.html" data-nav="overview"
+            ><span class="dot"></span>ภาพรวม</a
+          >
+          <a href="analysis.html" data-nav="analysis"
+            ><span class="dot"></span>วิธีการวิเคราะห์</a
+          >
+          <a href="charts.html" data-nav="charts"
+            ><span class="dot"></span>กราฟ & รีวิว</a
+          >
+          <a href="authors.html" data-nav="authors"
+            ><span class="dot"></span>ผู้จัดทำ</a
+          >
+        </nav>
+
+        <div class="sb-bottom">
+          <div class="userbox">
+            <div class="row">
+              <div>
+                <div style="font-weight: 900">สถานะ</div>
+                <small>เข้าสู่ระบบแล้ว</small>
+              </div>
+              <span class="badge">ONLINE</span>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 10px">
+              <button id="btnLogout" class="btn ghost" style="flex: 1">
+                ออกจากระบบ
+              </button>
+            </div>
+          </div>
+          <div class="footer">© 2026 Restaurant Dashboard</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="globalStatus" class="status" style="display: none"></div>
+        <div class="topbar">
+          <div class="page-title">
+            <h2>วิธีการวิเคราะห์ข้อมูล</h2>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          ></div>
+        </div>
+
+        <section class="card section">
+          <h3>ภาพรวมกระบวนการวิเคราะห์</h3>
+          <div class="notice" style="margin-top: 10px">
+            เป้าหมาย: สรุป “ร้านที่ได้คะแนนรีวิวสูง”
+            และมองภาพรวมประเภทของร้าน/จังหวัด พร้อมกรองข้อมูลได้
+          </div>
+
+          <div
+            class="grid"
+            style="
+              margin-top: 14px;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+            "
+          >
+            <div
+              class="card section"
+              style="
+                background: rgba(37, 99, 235, 0.1);
+                border-color: rgba(37, 99, 235, 0.22);
+              "
+            >
+              <div class="pill">ขั้นที่ 1: เตรียมข้อมูล</div>
+              <ul
+                style="
+                  margin: 10px 0 0;
+                  padding-left: 18px;
+                  font-weight: 800;
+                  line-height: 1.75;
+                "
+              >
+                <li>อ่านไฟล์ <b>CSV</b> ด้วย PapaParse</li>
+                <li>ตรวจสอบคอลัมน์ที่จำเป็น</li>
+                <li>แปลงชนิดข้อมูล (คะแนน/ผู้รีวิว) เป็นตัวเลข</li>
+              </ul>
+              <div class="small-note" style="margin-top: 10px">
+                ผลลัพธ์: ได้ข้อมูลพร้อมคำนวณ KPI และสร้างกราฟ
+              </div>
+            </div>
+
+            <div
+              class="card section"
+              style="
+                background: rgba(249, 115, 22, 0.1);
+                border-color: rgba(249, 115, 22, 0.22);
+              "
+            >
+              <div class="pill">ขั้นที่ 2: รวมข้อมูลระดับร้าน</div>
+              <ul
+                style="
+                  margin: 10px 0 0;
+                  padding-left: 18px;
+                  font-weight: 800;
+                  line-height: 1.75;
+                "
+              >
+                <li>รวมชื่อร้านซ้ำให้เหลือ <b>ร้านละ 1 รายการ</b></li>
+                <li>คำนวณ <b>คะแนนเฉลี่ยต่อร้าน</b></li>
+                <li>เตรียมจังหวัด/ประเภทเพื่อใช้เป็นตัวกรอง</li>
+              </ul>
+              <div class="small-note" style="margin-top: 10px">
+                ผลลัพธ์: พร้อมจัดอันดับ Top 5 และทำตัวกรอง
+              </div>
+            </div>
+
+            <div
+              class="card section"
+              style="
+                background: rgba(34, 197, 94, 0.1);
+                border-color: rgba(34, 197, 94, 0.22);
+              "
+            >
+              <div class="pill">ขั้นที่ 3: สรุป & รายงาน</div>
+              <ul
+                style="
+                  margin: 10px 0 0;
+                  padding-left: 18px;
+                  font-weight: 800;
+                  line-height: 1.75;
+                "
+              >
+                <li>สร้างกราฟ Top 5 (แท่ง)</li>
+                <li>สร้างกราฟสัดส่วนประเภท (โดนัท)</li>
+                <li>สรุปคำที่พบบ่อย (จาก ReviewText ถ้ามี)</li>
+              </ul>
+              <div class="small-note" style="margin-top: 10px">
+                ผลลัพธ์: ส่งออกเป็นรายงานข้อความ + พิมพ์เป็น PDF
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card section" style="margin-top: 14px">
+          <h3>คอลัมน์ที่ใช้ในแดชบอร์ด</h3>
+          <table class="table" style="margin-top: 10px">
+            <thead>
+              <tr>
+                <th style="width: 260px">คอลัมน์</th>
+                <th>ความหมาย</th>
+                <th style="width: 180px">นำไปใช้</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>CompleteStoreName</b></td>
+                <td>ชื่อร้านอาหาร</td>
+                <td>ภาพรวม/กราฟ</td>
+              </tr>
+              <tr>
+                <td><b>FoodType</b></td>
+                <td>ประเภทร้าน</td>
+                <td>โดนัท/คำพบบ่อย</td>
+              </tr>
+              <tr>
+                <td><b>AverageRating</b></td>
+                <td>คะแนนรีวิวเฉลี่ย</td>
+                <td>Top 5 + ช่วงคะแนน</td>
+              </tr>
+              <tr>
+                <td><b>Reviewers</b></td>
+                <td>จำนวนผู้รีวิว</td>
+                <td>ตาราง Top 5</td>
+              </tr>
+              <tr>
+                <td><b>City</b></td>
+                <td>จังหวัด/เมือง</td>
+                <td>ตัวกรองจังหวัด</td>
+              </tr>
+              <tr>
+                <td><b>ReviewText</b> (ถ้ามี)</td>
+                <td>ข้อความรีวิวจริง</td>
+                <td>กล่องรีวิว + คำพบบ่อย</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card section" style="margin-top: 14px">
+          <h3>ข้อเสนอแนะ</h3>
+          <div
+            class="grid"
+            style="
+              margin-top: 10px;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            "
+          >
+            <div class="notice">
+              <b>1) ความสม่ำเสมอของชื่อจังหวัด</b><br />
+              ถ้าชื่อจังหวัดสะกดหลายแบบ จะทำให้การกรองกระจาย
+              ควรใช้รูปแบบเดียวกัน
+            </div>
+            <div
+              class="notice"
+              style="
+                background: rgba(255, 237, 213, 0.78);
+                border-color: rgba(249, 115, 22, 0.35);
+                color: #9a3412;
+              "
+            >
+              <b>2) ถ้าต้องการ “ข้อความรีวิวจริง”</b><br />
+              เพิ่มคอลัมน์ <b>ReviewText</b> แล้วใส่ข้อความรีวิว
+              ระบบจะสรุปคำจากรีวิวได้แม่นขึ้น
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- libs (CDN) -->
+    <script src="assets/js/auth.js"></script>
+    <script>
+      Auth.requireAuth();
+    </script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      UI.setActiveNav();
+      UI.wireLogout();
+      window.addEventListener("DOMContentLoaded", () => {
+        // start will auto-load CSV; if it fails it shows a file picker UI.
+        RestoApp.start();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>เข้าสู่ระบบ · Restaurant Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css"/>
+</head>
+<body data-page="login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-hero">
+        <h1>Restaurant Review Dashboard</h1>
+        <p>
+          แดชบอร์ดสรุปรีวิวร้านอาหารจากไฟล์ <b>th_restos_reviews.csv</b><br/>
+          สีสันสดใส • กราฟสีทึบ • ส่งออกเป็นรายงานพิมพ์ PDF ได้
+        </p>
+      </div>
+
+      <div class="login-form">
+        <input id="pass" class="input" type="password" placeholder="ใส่รหัสผ่านเพื่อเข้าสู่ระบบ" autocomplete="current-password"/>
+        <button id="btnLogin" class="btn">เข้าสู่ระบบ</button>
+        <div id="msg" class="small-note"></div>
+        <div class="small-note">รหัสเริ่มต้น: <b>1234</b> (แก้ได้ที่ <b>assets/js/auth.js</b>)</div>
+      </div>
+    </div>
+  </div>
+
+<script src="assets/js/auth.js"></script>
+<script>
+  // ถ้าเคยล็อกอินแล้ว ให้ไปหน้าภาพรวม
+  if(Auth.isLoggedIn()) location.href = "index.html";
+
+  const pass = document.getElementById("pass");
+  const msg = document.getElementById("msg");
+  document.getElementById("btnLogin").addEventListener("click", ()=>{
+    if(Auth.login(pass.value)){
+      location.href = "index.html";
+    }else{
+      msg.textContent = "รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่";
+    }
+  });
+  pass.addEventListener("keydown", (e)=>{
+    if(e.key === "Enter") document.getElementById("btnLogin").click();
+  });
+</script>
+</body>
+</html>
